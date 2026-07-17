@@ -1,0 +1,152 @@
+import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useBooths } from './useBooths';
+import { createTestBooth } from '../utils/testHelpers';
+import type { AddBoothInput } from '../types/booth';
+
+function createInput(overrides: Partial<AddBoothInput> = {}): AddBoothInput {
+  return {
+    hall: 3,
+    space: '01',
+    boothNumber: '01',
+    memo: '',
+    xAccount: '',
+    tags: [],
+    visited: false,
+    ...overrides,
+  };
+}
+
+describe('useBooths', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('初期状態は空配列', () => {
+    const { result } = renderHook(() => useBooths());
+    expect(result.current.booths).toEqual([]);
+  });
+
+  it('addBoothでブースを追加できる', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      const res = result.current.addBooth(createInput());
+      expect(res.ok).toBe(true);
+    });
+    expect(result.current.booths).toHaveLength(1);
+    expect(result.current.booths[0]).toMatchObject({ hall: 3, space: '01', boothNumber: '01' });
+  });
+
+  it('重複するブースの追加はエラーになる', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput());
+    });
+    act(() => {
+      const res = result.current.addBooth(createInput());
+      expect(res).toEqual({
+        ok: false,
+        error: 'このホール・スペース・ブースの組み合わせは既に登録されています',
+      });
+    });
+    expect(result.current.booths).toHaveLength(1);
+  });
+
+  it('updateBoothで内容を更新できる', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput());
+    });
+    const id = result.current.booths[0].id;
+    act(() => {
+      const res = result.current.updateBooth(id, createInput({ memo: '更新後メモ' }));
+      expect(res.ok).toBe(true);
+    });
+    expect(result.current.booths[0].memo).toBe('更新後メモ');
+  });
+
+  it('updateBoothで自分自身は重複チェックから除外される', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput());
+    });
+    const id = result.current.booths[0].id;
+    act(() => {
+      const res = result.current.updateBooth(id, createInput({ memo: '同じ場所のまま更新' }));
+      expect(res.ok).toBe(true);
+    });
+  });
+
+  it('updateBoothで他のブースと重複する場合はエラーになる', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput({ boothNumber: '01' }));
+    });
+    act(() => {
+      result.current.addBooth(createInput({ boothNumber: '02' }));
+    });
+    const targetId = result.current.booths[1].id;
+    act(() => {
+      const res = result.current.updateBooth(targetId, createInput({ boothNumber: '01' }));
+      expect(res.ok).toBe(false);
+    });
+    expect(result.current.booths[1].boothNumber).toBe('02');
+  });
+
+  it('deleteBoothでブースを削除できる', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput());
+    });
+    const id = result.current.booths[0].id;
+    act(() => {
+      result.current.deleteBooth(id);
+    });
+    expect(result.current.booths).toEqual([]);
+  });
+
+  it('toggleVisitedで訪問状態を反転できる', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput({ visited: false }));
+    });
+    const id = result.current.booths[0].id;
+    act(() => {
+      result.current.toggleVisited(id);
+    });
+    expect(result.current.booths[0].visited).toBe(true);
+    act(() => {
+      result.current.toggleVisited(id);
+    });
+    expect(result.current.booths[0].visited).toBe(false);
+  });
+
+  it('replaceAllで全データを置き換える', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput());
+    });
+    const replacement = [createTestBooth({ id: 'new-1' })];
+    act(() => {
+      result.current.replaceAll(replacement);
+    });
+    expect(result.current.booths).toEqual(replacement);
+  });
+
+  it('mergeBoothsで重複しないブースのみ追加し、件数を返す', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput({ hall: 3, space: '01', boothNumber: '01' }));
+    });
+    const imported = [
+      createTestBooth({ id: 'dup', hall: 3, space: '01', boothNumber: '01' }),
+      createTestBooth({ id: 'new', hall: 4, space: '02', boothNumber: '02' }),
+    ];
+    act(() => {
+      const res = result.current.mergeBooths(imported);
+      expect(res).toEqual({ addedCount: 1, skippedCount: 1 });
+    });
+    expect(result.current.booths).toHaveLength(2);
+    expect(result.current.booths.some((b) => b.id === 'new')).toBe(true);
+  });
+});
