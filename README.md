@@ -28,3 +28,7 @@ npm run lint
 npm run test
 npm run build
 ```
+
+## ライセンス
+
+[LICENSE](./LICENSE) を参照してください（MITベース、転売ヤー活動への利用のみ禁止）。
