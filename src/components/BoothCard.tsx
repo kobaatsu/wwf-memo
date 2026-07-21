@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 import {
   Button,
   Card,
@@ -17,10 +18,8 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
+import { useState } from 'react';
 import type { Booth } from '../types/booth';
-import { getHallLabel } from '../constants/booth';
 
 interface BoothCardProps {
   booth: Booth;
@@ -36,7 +35,7 @@ export function BoothCard({ booth, onToggleVisited, onEdit, onDelete }: BoothCar
     <Card variant="outlined">
       <CardContent>
         <Typography variant="h6">
-          {getHallLabel(booth.hall)} / スペース{booth.space} / ブース{booth.boothNumber}
+          {booth.hall}-{booth.space}-{booth.boothNumber}
         </Typography>
         {booth.xAccount && (
           <Link
@@ -77,8 +76,7 @@ export function BoothCard({ booth, onToggleVisited, onEdit, onDelete }: BoothCar
         <DialogTitle>ブースを削除しますか？</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {getHallLabel(booth.hall)} / スペース{booth.space} / ブース{booth.boothNumber}
-            を削除します。この操作は取り消せません。
+            {booth.hall}-{booth.space}-{booth.boothNumber} を削除します。この操作は取り消せません。
           </DialogContentText>
         </DialogContent>
         <DialogActions>
