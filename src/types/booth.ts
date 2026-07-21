@@ -23,10 +23,21 @@ export interface BoothFormInput {
   visited: boolean;
 }
 
+export interface Tag {
+  id: string;
+  name: string;
+  color: string;
+}
+
+export type AddTagInput = Omit<Tag, 'id'>;
+
+export type TagMutationResult = { ok: true } | { ok: false; error: string };
+
 export interface BoothExportData {
-  schemaVersion: 1;
+  schemaVersion: 2;
   exportedAt: string;
   booths: Booth[];
+  tags: Tag[];
 }
 
 export type BoothMutationResult = { ok: true } | { ok: false; error: string };

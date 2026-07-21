@@ -10,7 +10,7 @@ import {
   Snackbar,
   Stack,
 } from '@mui/material';
-import type { Booth } from '../types/booth';
+import type { Booth, Tag } from '../types/booth';
 import {
   downloadBoothsAsJson,
   parseImportedJson,
@@ -20,18 +20,28 @@ import type { MergeResult } from '../hooks/useBooths';
 
 interface ExportImportButtonsProps {
   booths: Booth[];
+  tags: Tag[];
   onReplaceAll: (booths: Booth[]) => void;
   onMerge: (booths: Booth[]) => MergeResult;
+  onReplaceAllTags: (tags: Tag[]) => void;
+  onMergeTags: (tags: Tag[]) => void;
 }
 
-export function ExportImportButtons({ booths, onReplaceAll, onMerge }: ExportImportButtonsProps) {
+export function ExportImportButtons({
+  booths,
+  tags,
+  onReplaceAll,
+  onMerge,
+  onReplaceAllTags,
+  onMergeTags,
+}: ExportImportButtonsProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [pendingImport, setPendingImport] = useState<Booth[] | null>(null);
+  const [pendingImport, setPendingImport] = useState<{ booths: Booth[]; tags: Tag[] } | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [resultMessage, setResultMessage] = useState<string | null>(null);
 
   const handleExport = () => {
-    downloadBoothsAsJson(booths);
+    downloadBoothsAsJson(booths, tags);
   };
 
   const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,21 +55,23 @@ export function ExportImportButtons({ booths, onReplaceAll, onMerge }: ExportImp
       setErrorMessage(result.error);
       return;
     }
-    setPendingImport(result.booths);
+    setPendingImport({ booths: result.booths, tags: result.tags });
   };
 
   const handleReplace = () => {
     if (!pendingImport) return;
-    onReplaceAll(pendingImport);
+    onReplaceAll(pendingImport.booths);
+    onReplaceAllTags(pendingImport.tags);
+    setResultMessage(`${pendingImport.booths.length}件のデータで置き換えました`);
     setPendingImport(null);
-    setResultMessage(`${pendingImport.length}件のデータで置き換えました`);
   };
 
   const handleMerge = () => {
     if (!pendingImport) return;
-    const { addedCount, skippedCount } = onMerge(pendingImport);
-    setPendingImport(null);
+    const { addedCount, skippedCount } = onMerge(pendingImport.booths);
+    onMergeTags(pendingImport.tags);
     setResultMessage(`${addedCount}件追加しました（重複${skippedCount}件はスキップ）`);
+    setPendingImport(null);
   };
 
   return (
@@ -86,7 +98,7 @@ export function ExportImportButtons({ booths, onReplaceAll, onMerge }: ExportImp
         <DialogTitle>インポート方法を選択</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {pendingImport?.length}
+            {pendingImport?.booths.length}
             件のブースデータが見つかりました。既存データを全て置き換えるか、既存データに追加するか選択してください。
           </DialogContentText>
         </DialogContent>

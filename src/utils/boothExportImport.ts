@@ -1,11 +1,15 @@
-import type { Booth, BoothExportData } from '../types/booth';
+import type { Booth, BoothExportData, Tag } from '../types/booth';
 
-export function buildExportData(booths: Booth[]): BoothExportData {
-  return { schemaVersion: 1, exportedAt: new Date().toISOString(), booths };
+export function buildExportData(booths: Booth[], tags: Tag[]): BoothExportData {
+  return { schemaVersion: 2, exportedAt: new Date().toISOString(), booths, tags };
 }
 
-export function downloadBoothsAsJson(booths: Booth[], filename = 'wf-todo-booths.json'): void {
-  const data = buildExportData(booths);
+export function downloadBoothsAsJson(
+  booths: Booth[],
+  tags: Tag[],
+  filename = 'wf-todo-booths.json',
+): void {
+  const data = buildExportData(booths, tags);
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -32,7 +36,14 @@ function isValidBooth(value: unknown): value is Booth {
   );
 }
 
-export type ParseImportedJsonResult = { ok: true; booths: Booth[] } | { ok: false; error: string };
+function isValidTag(value: unknown): value is Tag {
+  if (typeof value !== 'object' || value === null) return false;
+  const t = value as Record<string, unknown>;
+  return typeof t.id === 'string' && typeof t.name === 'string' && typeof t.color === 'string';
+}
+
+export type ParseImportedJsonResult =
+  { ok: true; booths: Booth[]; tags: Tag[] } | { ok: false; error: string };
 
 export function parseImportedJson(text: string): ParseImportedJsonResult {
   let parsed: unknown;
@@ -55,7 +66,13 @@ export function parseImportedJson(text: string): ParseImportedJsonResult {
     return { ok: false, error: 'ブースデータの一部が不正です' };
   }
 
-  return { ok: true, booths };
+  const tagsRaw: unknown = (parsed as Record<string, unknown>).tags;
+  const tags: unknown[] = Array.isArray(tagsRaw) ? tagsRaw : [];
+  if (!tags.every(isValidTag)) {
+    return { ok: false, error: 'タグデータの一部が不正です' };
+  }
+
+  return { ok: true, booths, tags: tags as Tag[] };
 }
 
 export function readFileAsText(file: File): Promise<string> {

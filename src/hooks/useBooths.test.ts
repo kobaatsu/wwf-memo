@@ -133,6 +133,21 @@ describe('useBooths', () => {
     expect(result.current.booths).toEqual(replacement);
   });
 
+  it('removeTagFromAllBoothsで該当タグIDを全ブースから取り除く', () => {
+    const { result } = renderHook(() => useBooths());
+    act(() => {
+      result.current.addBooth(createInput({ tags: ['tag-a', 'tag-b'] }));
+    });
+    act(() => {
+      result.current.addBooth(createInput({ boothNumber: '02', tags: ['tag-b'] }));
+    });
+    act(() => {
+      result.current.removeTagFromAllBooths('tag-b');
+    });
+    expect(result.current.booths[0].tags).toEqual(['tag-a']);
+    expect(result.current.booths[1].tags).toEqual([]);
+  });
+
   it('mergeBoothsで重複しないブースのみ追加し、件数を返す', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {

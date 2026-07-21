@@ -1,4 +1,4 @@
-import type { Booth } from '../types/booth';
+import type { Booth, Tag } from '../types/booth';
 
 export function createTestBooth(overrides: Partial<Booth> = {}): Booth {
   return {
@@ -12,6 +12,15 @@ export function createTestBooth(overrides: Partial<Booth> = {}): Booth {
     visited: false,
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
+    ...overrides,
+  };
+}
+
+export function createTestTag(overrides: Partial<Tag> = {}): Tag {
+  return {
+    id: 'test-tag-id',
+    name: 'テストタグ',
+    color: '#F44336',
     ...overrides,
   };
 }

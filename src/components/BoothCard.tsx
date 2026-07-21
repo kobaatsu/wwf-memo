@@ -19,17 +19,19 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
-import type { Booth } from '../types/booth';
+import type { Booth, Tag } from '../types/booth';
 
 interface BoothCardProps {
   booth: Booth;
+  tags: Tag[];
   onToggleVisited: (id: string) => void;
   onEdit: (booth: Booth) => void;
   onDelete: (id: string) => void;
 }
 
-export function BoothCard({ booth, onToggleVisited, onEdit, onDelete }: BoothCardProps) {
+export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: BoothCardProps) {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const boothTags = tags.filter((t) => booth.tags.includes(t.id));
 
   return (
     <Card variant="outlined">
@@ -52,10 +54,15 @@ export function BoothCard({ booth, onToggleVisited, onEdit, onDelete }: BoothCar
             {booth.memo}
           </Typography>
         )}
-        {booth.tags.length > 0 && (
+        {boothTags.length > 0 && (
           <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap' }}>
-            {booth.tags.map((tag) => (
-              <Chip key={tag} label={tag} size="small" />
+            {boothTags.map((tag) => (
+              <Chip
+                key={tag.id}
+                label={tag.name}
+                size="small"
+                sx={{ backgroundColor: tag.color, color: '#fff' }}
+              />
             ))}
           </Stack>
         )}
@@ -64,6 +71,10 @@ export function BoothCard({ booth, onToggleVisited, onEdit, onDelete }: BoothCar
         <FormControlLabel
           control={<Checkbox checked={booth.visited} onChange={() => onToggleVisited(booth.id)} />}
           label="訪問済"
+          sx={{
+            flexGrow: 1,
+            mr: 1,
+          }}
         />
         <IconButton aria-label="編集" onClick={() => onEdit(booth)}>
           <EditIcon />

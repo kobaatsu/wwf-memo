@@ -1,6 +1,7 @@
 import { MenuItem, Stack, TextField } from '@mui/material';
 import type { BoothFilterCondition } from '../utils/boothFilter';
 import type { BoothSortKey } from '../utils/boothSort';
+import type { Tag } from '../types/booth';
 import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
 
 interface FilterBarProps {
@@ -8,7 +9,7 @@ interface FilterBarProps {
   onConditionChange: (condition: BoothFilterCondition) => void;
   sortKey: BoothSortKey;
   onSortKeyChange: (key: BoothSortKey) => void;
-  tagOptions: string[];
+  tags: Tag[];
 }
 
 export function FilterBar({
@@ -16,7 +17,7 @@ export function FilterBar({
   onConditionChange,
   sortKey,
   onSortKeyChange,
-  tagOptions,
+  tags,
 }: FilterBarProps) {
   return (
     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 2 }}>
@@ -49,9 +50,9 @@ export function FilterBar({
         onChange={(e) => onConditionChange({ ...condition, tag: e.target.value })}
       >
         <MenuItem value="all">すべて</MenuItem>
-        {tagOptions.map((tag) => (
-          <MenuItem key={tag} value={tag}>
-            {tag}
+        {tags.map((tag) => (
+          <MenuItem key={tag.id} value={tag.id}>
+            {tag.name}
           </MenuItem>
         ))}
       </TextField>

@@ -9,14 +9,14 @@ import {
   Stack,
   TextField,
 } from '@mui/material';
-import type { AddBoothInput, Booth, BoothMutationResult } from '../types/booth';
+import type { AddBoothInput, Booth, BoothMutationResult, Tag } from '../types/booth';
 import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
-import { TagInput } from './TagInput';
+import { TagSelector } from './TagSelector';
 
 interface BoothRegisterFormProps {
   mode: 'create' | 'edit';
   initialValue?: Booth;
-  tagOptions: string[];
+  tags: Tag[];
   onSubmit: (input: AddBoothInput) => BoothMutationResult;
   onSubmitted?: () => void;
   onCancel?: () => void;
@@ -25,7 +25,7 @@ interface BoothRegisterFormProps {
 export function BoothRegisterForm({
   mode,
   initialValue,
-  tagOptions,
+  tags,
   onSubmit,
   onSubmitted,
   onCancel,
@@ -35,7 +35,7 @@ export function BoothRegisterForm({
   const [boothNumber, setBoothNumber] = useState(initialValue?.boothNumber ?? '');
   const [memo, setMemo] = useState(initialValue?.memo ?? '');
   const [xAccount, setXAccount] = useState(initialValue?.xAccount ?? '');
-  const [tags, setTags] = useState<string[]>(initialValue?.tags ?? []);
+  const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialValue?.tags ?? []);
   const [visited, setVisited] = useState(initialValue?.visited ?? false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,7 +47,7 @@ export function BoothRegisterForm({
     setBoothNumber('');
     setMemo('');
     setXAccount('');
-    setTags([]);
+    setSelectedTagIds([]);
     setVisited(false);
   };
 
@@ -64,7 +64,7 @@ export function BoothRegisterForm({
       boothNumber: boothNumber.trim(),
       memo,
       xAccount: xAccount.replace(/^@/, '').trim(),
-      tags,
+      tags: selectedTagIds,
       visited,
     });
     if (!result.ok) {
@@ -121,7 +121,7 @@ export function BoothRegisterForm({
           onChange={(e) => setXAccount(e.target.value)}
           placeholder="@なしのユーザー名"
         />
-        <TagInput value={tags} options={tagOptions} onChange={setTags} />
+        <TagSelector selectedTagIds={selectedTagIds} tags={tags} onChange={setSelectedTagIds} />
         <FormControlLabel
           control={<Checkbox checked={visited} onChange={(e) => setVisited(e.target.checked)} />}
           label="訪問済"

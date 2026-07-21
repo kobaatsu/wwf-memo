@@ -18,6 +18,7 @@ export interface UseBoothsResult {
   toggleVisited: (id: string) => void;
   replaceAll: (booths: Booth[]) => void;
   mergeBooths: (imported: Booth[]) => MergeResult;
+  removeTagFromAllBooths: (tagId: string) => void;
 }
 
 export function useBooths(): UseBoothsResult {
@@ -87,5 +88,22 @@ export function useBooths(): UseBoothsResult {
     [booths],
   );
 
-  return { booths, addBooth, updateBooth, deleteBooth, toggleVisited, replaceAll, mergeBooths };
+  const removeTagFromAllBooths = useCallback((tagId: string) => {
+    setBooths((prev) =>
+      prev.map((b) =>
+        b.tags.includes(tagId) ? { ...b, tags: b.tags.filter((t) => t !== tagId) } : b,
+      ),
+    );
+  }, []);
+
+  return {
+    booths,
+    addBooth,
+    updateBooth,
+    deleteBooth,
+    toggleVisited,
+    replaceAll,
+    mergeBooths,
+    removeTagFromAllBooths,
+  };
 }
