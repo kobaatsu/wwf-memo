@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 import type { AddBoothInput, Booth, BoothMutationResult } from '../types/booth';
 import { isDuplicateBooth, loadBooths, saveBooths } from '../utils/boothStorage';
 
@@ -32,7 +33,7 @@ export function useBooths(): UseBoothsResult {
         return { ok: false, error: DUPLICATE_ERROR };
       }
       const now = new Date().toISOString();
-      const newBooth: Booth = { ...input, id: crypto.randomUUID(), createdAt: now, updatedAt: now };
+      const newBooth: Booth = { ...input, id: uuidv4(), createdAt: now, updatedAt: now };
       setBooths([...booths, newBooth]);
       return { ok: true };
     },
