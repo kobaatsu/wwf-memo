@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Grid, Typography } from '@mui/material';
+import AddIcon from '@mui/icons-material/Add';
+import { Button, Grid, Stack, Typography } from '@mui/material';
 import type { AddBoothInput, Booth, BoothMutationResult } from '../types/booth';
 import type { MergeResult } from '../hooks/useBooths';
 import { filterBooths, type BoothFilterCondition } from '../utils/boothFilter';
@@ -7,22 +8,26 @@ import { sortBooths, type BoothSortKey } from '../utils/boothSort';
 import { collectAllTags } from '../utils/tagUtils';
 import { FilterBar } from './FilterBar';
 import { BoothCard } from './BoothCard';
-import { BoothEditDialog } from './BoothEditDialog';
+import { BoothFormDialog } from './BoothFormDialog';
 import { ExportImportButtons } from './ExportImportButtons';
 
 interface BoothListProps {
   booths: Booth[];
   onToggleVisited: (id: string) => void;
   onDelete: (id: string) => void;
+  onAdd: (input: AddBoothInput) => BoothMutationResult;
   onUpdate: (id: string, input: AddBoothInput) => BoothMutationResult;
   onReplaceAll: (booths: Booth[]) => void;
   onMerge: (booths: Booth[]) => MergeResult;
 }
 
+type FormDialogTarget = { mode: 'create' } | { mode: 'edit'; booth: Booth };
+
 export function BoothList({
   booths,
   onToggleVisited,
   onDelete,
+  onAdd,
   onUpdate,
   onReplaceAll,
   onMerge,
@@ -33,7 +38,7 @@ export function BoothList({
     visited: 'all',
   });
   const [sortKey, setSortKey] = useState<BoothSortKey>('location');
-  const [editingBooth, setEditingBooth] = useState<Booth | null>(null);
+  const [formTarget, setFormTarget] = useState<FormDialogTarget | null>(null);
 
   const tagOptions = useMemo(() => collectAllTags(booths), [booths]);
   const filtered = useMemo(() => filterBooths(booths, condition), [booths, condition]);
@@ -41,6 +46,15 @@ export function BoothList({
 
   return (
     <>
+      <Stack direction="row" sx={{ justifyContent: 'flex-end', mb: 2 }}>
+        <Button
+          variant="contained"
+          startIcon={<AddIcon />}
+          onClick={() => setFormTarget({ mode: 'create' })}
+        >
+          ブースを登録
+        </Button>
+      </Stack>
       <ExportImportButtons booths={booths} onReplaceAll={onReplaceAll} onMerge={onMerge} />
       <FilterBar
         condition={condition}
@@ -58,18 +72,19 @@ export function BoothList({
               <BoothCard
                 booth={booth}
                 onToggleVisited={onToggleVisited}
-                onEdit={setEditingBooth}
+                onEdit={(target) => setFormTarget({ mode: 'edit', booth: target })}
                 onDelete={onDelete}
               />
             </Grid>
           ))}
         </Grid>
       )}
-      <BoothEditDialog
-        booth={editingBooth}
+      <BoothFormDialog
+        target={formTarget}
         tagOptions={tagOptions}
-        onClose={() => setEditingBooth(null)}
-        onSubmit={onUpdate}
+        onClose={() => setFormTarget(null)}
+        onCreate={onAdd}
+        onUpdate={onUpdate}
       />
     </>
   );
