@@ -1,8 +1,8 @@
+import { Container, CssBaseline } from '@mui/material';
 import { useMemo, useState } from 'react';
-import { Container, CssBaseline, Typography } from '@mui/material';
-import { TabNavigation, type ActiveTab } from './components/TabNavigation';
-import { BoothRegisterForm } from './components/BoothRegisterForm';
 import { BoothList } from './components/BoothList';
+import { BoothRegisterForm } from './components/BoothRegisterForm';
+import { TabNavigation, type ActiveTab } from './components/TabNavigation';
 import { useBooths } from './hooks/useBooths';
 import { collectAllTags } from './utils/tagUtils';
 
@@ -16,9 +16,6 @@ function App() {
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
       <CssBaseline />
-      <Typography variant="h4" component="h1" gutterBottom>
-        WF ブースメモ
-      </Typography>
       <TabNavigation activeTab={activeTab} onChange={setActiveTab} />
       <Container disableGutters sx={{ mt: 3 }}>
         {activeTab === 'register' ? (
