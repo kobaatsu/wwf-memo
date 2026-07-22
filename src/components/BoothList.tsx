@@ -70,7 +70,18 @@ export function BoothList({
   return (
     <>
       <Stack direction="column" spacing={2} sx={{ mb: 2, pb: 7 }}>
-        <Stack direction="row" spacing={1}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            position: 'sticky',
+            top: 0,
+            zIndex: (theme) => theme.zIndex.appBar,
+            backgroundColor: 'background.paper',
+            pt: 1,
+            pb: 1,
+          }}
+        >
           <Button
             variant="outlined"
             startIcon={<LocalOfferIcon />}
