@@ -136,6 +136,7 @@ export function BoothList({
         onClose={() => setFormTarget(null)}
         onCreate={onAdd}
         onUpdate={onUpdate}
+        onAddTag={onAddTag}
       />
       <TagManagerDialog
         open={tagManagerOpen}

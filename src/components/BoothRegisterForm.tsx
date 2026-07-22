@@ -1,6 +1,13 @@
 import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField } from '@mui/material';
 import { useState } from 'react';
-import type { AddBoothInput, Booth, BoothMutationResult, Tag } from '../types/booth';
+import type {
+  AddBoothInput,
+  AddTagInput,
+  Booth,
+  BoothMutationResult,
+  Tag,
+  TagMutationResult,
+} from '../types/booth';
 import { buildBoothCodeDisplay, formatBoothCodeInput, parseBoothCode } from '../utils/boothCode';
 import { TagSelector } from './TagSelector';
 
@@ -11,6 +18,7 @@ interface BoothRegisterFormProps {
   onSubmit: (input: AddBoothInput) => BoothMutationResult;
   onSubmitted?: () => void;
   onCancel?: () => void;
+  onAddTag?: (input: AddTagInput) => TagMutationResult;
 }
 
 export function BoothRegisterForm({
@@ -20,6 +28,7 @@ export function BoothRegisterForm({
   onSubmit,
   onSubmitted,
   onCancel,
+  onAddTag,
 }: BoothRegisterFormProps) {
   const [boothCode, setBoothCode] = useState(
     buildBoothCodeDisplay(
@@ -99,7 +108,12 @@ export function BoothRegisterForm({
           onChange={(e) => setXAccount(e.target.value)}
           placeholder="@なしのユーザー名"
         />
-        <TagSelector selectedTagIds={selectedTagIds} tags={tags} onChange={setSelectedTagIds} />
+        <TagSelector
+          selectedTagIds={selectedTagIds}
+          tags={tags}
+          onChange={setSelectedTagIds}
+          onAddTag={onAddTag}
+        />
         <FormControlLabel
           control={<Checkbox checked={visited} onChange={(e) => setVisited(e.target.checked)} />}
           label="訪問済"

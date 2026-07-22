@@ -1,5 +1,12 @@
 import { Dialog, DialogContent, DialogTitle } from '@mui/material';
-import type { AddBoothInput, Booth, BoothMutationResult, Tag } from '../types/booth';
+import type {
+  AddBoothInput,
+  AddTagInput,
+  Booth,
+  BoothMutationResult,
+  Tag,
+  TagMutationResult,
+} from '../types/booth';
 import { BoothRegisterForm } from './BoothRegisterForm';
 
 type BoothFormDialogTarget = { mode: 'create' } | { mode: 'edit'; booth: Booth };
@@ -10,6 +17,7 @@ interface BoothFormDialogProps {
   onClose: () => void;
   onCreate: (input: AddBoothInput) => BoothMutationResult;
   onUpdate: (id: string, input: AddBoothInput) => BoothMutationResult;
+  onAddTag: (input: AddTagInput) => TagMutationResult;
 }
 
 export function BoothFormDialog({
@@ -18,6 +26,7 @@ export function BoothFormDialog({
   onClose,
   onCreate,
   onUpdate,
+  onAddTag,
 }: BoothFormDialogProps) {
   if (!target) return null;
 
@@ -32,6 +41,7 @@ export function BoothFormDialog({
             onSubmit={onCreate}
             onSubmitted={onClose}
             onCancel={onClose}
+            onAddTag={onAddTag}
           />
         ) : (
           <BoothRegisterForm
@@ -41,6 +51,7 @@ export function BoothFormDialog({
             onSubmit={(input) => onUpdate(target.booth.id, input)}
             onSubmitted={onClose}
             onCancel={onClose}
+            onAddTag={onAddTag}
           />
         )}
       </DialogContent>
