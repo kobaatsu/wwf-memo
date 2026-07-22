@@ -105,20 +105,21 @@ describe('useBooths', () => {
     expect(result.current.booths).toEqual([]);
   });
 
-  it('toggleVisitedで訪問状態を反転できる', () => {
+  it('toggleVisitedで訪問済みにするとvisitedAtが記録され、解除するとnullに戻る', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput({ visited: false }));
     });
     const id = result.current.booths[0].id;
+    expect(result.current.booths[0].visitedAt).toBeNull();
     act(() => {
       result.current.toggleVisited(id);
     });
-    expect(result.current.booths[0].visited).toBe(true);
+    expect(result.current.booths[0].visitedAt).not.toBeNull();
     act(() => {
       result.current.toggleVisited(id);
     });
-    expect(result.current.booths[0].visited).toBe(false);
+    expect(result.current.booths[0].visitedAt).toBeNull();
   });
 
   it('replaceAllで全データを置き換える', () => {

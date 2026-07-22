@@ -30,7 +30,7 @@ function isValidBooth(value: unknown): value is Booth {
     typeof b.memo === 'string' &&
     typeof b.xAccount === 'string' &&
     Array.isArray(b.tags) &&
-    typeof b.visited === 'boolean' &&
+    (b.visitedAt === null || typeof b.visitedAt === 'string') &&
     typeof b.createdAt === 'string' &&
     typeof b.updatedAt === 'string'
   );

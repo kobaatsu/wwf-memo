@@ -34,7 +34,14 @@ export function useBooths(): UseBoothsResult {
         return { ok: false, error: DUPLICATE_ERROR };
       }
       const now = new Date().toISOString();
-      const newBooth: Booth = { ...input, id: uuidv4(), createdAt: now, updatedAt: now };
+      const { visited, ...rest } = input;
+      const newBooth: Booth = {
+        ...rest,
+        id: uuidv4(),
+        visitedAt: visited ? now : null,
+        createdAt: now,
+        updatedAt: now,
+      };
       setBooths([...booths, newBooth]);
       return { ok: true };
     },
@@ -47,7 +54,15 @@ export function useBooths(): UseBoothsResult {
         return { ok: false, error: DUPLICATE_ERROR };
       }
       const now = new Date().toISOString();
-      setBooths(booths.map((b) => (b.id === id ? { ...b, ...input, updatedAt: now } : b)));
+      const { visited, ...rest } = input;
+      setBooths(
+        booths.map((b) => {
+          if (b.id !== id) return b;
+          const wasVisited = b.visitedAt !== null;
+          const visitedAt = visited === wasVisited ? b.visitedAt : visited ? now : null;
+          return { ...b, ...rest, visitedAt, updatedAt: now };
+        }),
+      );
       return { ok: true };
     },
     [booths],
@@ -59,9 +74,12 @@ export function useBooths(): UseBoothsResult {
 
   const toggleVisited = useCallback((id: string) => {
     setBooths((prev) =>
-      prev.map((b) =>
-        b.id === id ? { ...b, visited: !b.visited, updatedAt: new Date().toISOString() } : b,
-      ),
+      prev.map((b) => {
+        if (b.id !== id) return b;
+        const now = new Date().toISOString();
+        const visitedAt = b.visitedAt !== null ? null : now;
+        return { ...b, visitedAt, updatedAt: now };
+      }),
     );
   }, []);
 

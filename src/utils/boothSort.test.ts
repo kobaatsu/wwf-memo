@@ -25,8 +25,8 @@ describe('sortBooths', () => {
 
   it('visitedキーで未訪問を先に並べる', () => {
     const booths = [
-      createTestBooth({ id: 'a', visited: true }),
-      createTestBooth({ id: 'b', visited: false }),
+      createTestBooth({ id: 'a', visitedAt: '2026-01-01T00:00:00.000Z' }),
+      createTestBooth({ id: 'b', visitedAt: null }),
     ];
     const result = sortBooths(booths, 'visited');
     expect(result.map((b) => b.id)).toEqual(['b', 'a']);

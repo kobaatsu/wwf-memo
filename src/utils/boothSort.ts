@@ -12,7 +12,7 @@ export function sortBooths(booths: Booth[], key: BoothSortKey): Booth[] {
         Number(a.boothNumber) - Number(b.boothNumber),
     );
   } else {
-    sorted.sort((a, b) => Number(a.visited) - Number(b.visited));
+    sorted.sort((a, b) => Number(a.visitedAt !== null) - Number(b.visitedAt !== null));
   }
   return sorted;
 }

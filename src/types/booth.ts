@@ -6,12 +6,14 @@ export interface Booth {
   memo: string;
   xAccount: string;
   tags: string[];
-  visited: boolean;
+  visitedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
-export type AddBoothInput = Omit<Booth, 'id' | 'createdAt' | 'updatedAt'>;
+export type AddBoothInput = Omit<Booth, 'id' | 'visitedAt' | 'createdAt' | 'updatedAt'> & {
+  visited: boolean;
+};
 
 export interface BoothFormInput {
   hall: number | '';

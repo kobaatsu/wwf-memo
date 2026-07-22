@@ -4,9 +4,14 @@ import { createTestBooth } from './testHelpers';
 
 describe('filterBooths', () => {
   const booths = [
-    createTestBooth({ id: '1', hall: 2, tags: ['鎧'], visited: true }),
-    createTestBooth({ id: '2', hall: 3, tags: ['ロボ'], visited: false }),
-    createTestBooth({ id: '3', hall: 3, tags: ['鎧', 'ロボ'], visited: true }),
+    createTestBooth({ id: '1', hall: 2, tags: ['鎧'], visitedAt: '2026-01-01T00:00:00.000Z' }),
+    createTestBooth({ id: '2', hall: 3, tags: ['ロボ'], visitedAt: null }),
+    createTestBooth({
+      id: '3',
+      hall: 3,
+      tags: ['鎧', 'ロボ'],
+      visitedAt: '2026-01-01T00:00:00.000Z',
+    }),
   ];
 
   it('条件が全てallの場合は全件返す', () => {

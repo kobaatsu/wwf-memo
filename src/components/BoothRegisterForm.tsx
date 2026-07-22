@@ -36,7 +36,7 @@ export function BoothRegisterForm({
   const [memo, setMemo] = useState(initialValue?.memo ?? '');
   const [xAccount, setXAccount] = useState(initialValue?.xAccount ?? '');
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialValue?.tags ?? []);
-  const [visited, setVisited] = useState(initialValue?.visited ?? false);
+  const [visited, setVisited] = useState((initialValue?.visitedAt ?? null) !== null);
   const [error, setError] = useState<string | null>(null);
 
   const isFormValid = hall !== '' && space.trim() !== '' && boothNumber.trim() !== '';

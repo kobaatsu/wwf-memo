@@ -10,8 +10,8 @@ export function filterBooths(booths: Booth[], cond: BoothFilterCondition): Booth
   return booths.filter((b) => {
     if (cond.hall !== 'all' && b.hall !== cond.hall) return false;
     if (cond.tag !== 'all' && !b.tags.includes(cond.tag)) return false;
-    if (cond.visited === 'visited' && !b.visited) return false;
-    if (cond.visited === 'unvisited' && b.visited) return false;
+    if (cond.visited === 'visited' && b.visitedAt === null) return false;
+    if (cond.visited === 'unvisited' && b.visitedAt !== null) return false;
     return true;
   });
 }

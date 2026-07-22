@@ -1,6 +1,7 @@
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import {
+  Box,
   Button,
   Card,
   CardActions,
@@ -32,6 +33,7 @@ interface BoothCardProps {
 export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: BoothCardProps) {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const boothTags = tags.filter((t) => booth.tags.includes(t.id));
+  const visited = booth.visitedAt !== null;
 
   return (
     <Card variant="outlined">
@@ -67,15 +69,18 @@ export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: Bo
           </Stack>
         )}
       </CardContent>
-      <CardActions>
-        <FormControlLabel
-          control={<Checkbox checked={booth.visited} onChange={() => onToggleVisited(booth.id)} />}
-          label="訪問済"
-          sx={{
-            flexGrow: 1,
-            mr: 1,
-          }}
-        />
+      <CardActions sx={{ flexWrap: 'wrap' }}>
+        <Box sx={{ flexGrow: 1, mr: 1 }}>
+          <FormControlLabel
+            control={<Checkbox checked={visited} onChange={() => onToggleVisited(booth.id)} />}
+            label="訪問済"
+          />
+          {booth.visitedAt !== null && (
+            <Typography variant="caption" color="text.secondary" component="div" sx={{ ml: 1.75 }}>
+              {new Date(booth.visitedAt).toLocaleString('ja-JP')}
+            </Typography>
+          )}
+        </Box>
         <IconButton aria-label="編集" onClick={() => onEdit(booth)}>
           <EditIcon />
         </IconButton>
