@@ -1,5 +1,5 @@
 import CloseIcon from '@mui/icons-material/Close';
-import { Button, Drawer, Stack, Typography } from '@mui/material';
+import { Button, Divider, Drawer, Stack, Typography } from '@mui/material';
 import type { MergeResult } from '../hooks/useBooths';
 import type { Booth, Tag } from '../types/booth';
 import type { BoothFilterCondition } from '../utils/boothFilter';
@@ -43,32 +43,26 @@ export function ToolsDrawer({
           <CloseIcon />
         </Button>
       </Stack>
-      <Stack
-        direction="row"
-        sx={{
-          justifyContent: 'center',
-        }}
-      >
-        <Stack spacing={3} sx={{ p: 2, maxWidth: 600, width: '100%' }}>
-          <FilterBar
-            condition={condition}
-            onConditionChange={onConditionChange}
-            sortKey={sortKey}
-            onSortKeyChange={onSortKeyChange}
-            tags={tags}
-          />
-          <ExportImportButtons
-            booths={booths}
-            tags={tags}
-            onReplaceAll={onReplaceAll}
-            onMerge={onMerge}
-            onReplaceAllTags={onReplaceAllTags}
-            onMergeTags={onMergeTags}
-          />
-          <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
-            &copy; AONEKO-SEISAKUSHO.
-          </Typography>
-        </Stack>
+      <Stack spacing={3} sx={{ p: 2, maxWidth: 600, width: '100%' }}>
+        <FilterBar
+          condition={condition}
+          onConditionChange={onConditionChange}
+          sortKey={sortKey}
+          onSortKeyChange={onSortKeyChange}
+          tags={tags}
+        />
+        <Divider />
+        <ExportImportButtons
+          booths={booths}
+          tags={tags}
+          onReplaceAll={onReplaceAll}
+          onMerge={onMerge}
+          onReplaceAllTags={onReplaceAllTags}
+          onMergeTags={onMergeTags}
+        />
+        <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+          &copy; AONEKO-SEISAKUSHO.
+        </Typography>
       </Stack>
     </Drawer>
   );
