@@ -1,0 +1,120 @@
+import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField } from '@mui/material';
+import { useState } from 'react';
+import type { AddBoothInput, Booth, BoothMutationResult, Tag } from '../types/booth';
+import { buildBoothCodeDisplay, formatBoothCodeInput, parseBoothCode } from '../utils/boothCode';
+import { TagSelector } from './TagSelector';
+
+interface BoothRegisterFormProps {
+  mode: 'create' | 'edit';
+  initialValue?: Booth;
+  tags: Tag[];
+  onSubmit: (input: AddBoothInput) => BoothMutationResult;
+  onSubmitted?: () => void;
+  onCancel?: () => void;
+}
+
+export function BoothRegisterForm({
+  mode,
+  initialValue,
+  tags,
+  onSubmit,
+  onSubmitted,
+  onCancel,
+}: BoothRegisterFormProps) {
+  const [boothCode, setBoothCode] = useState(
+    buildBoothCodeDisplay(
+      initialValue?.hall ?? '',
+      initialValue?.space ?? '',
+      initialValue?.boothNumber ?? '',
+    ),
+  );
+  const [memo, setMemo] = useState(initialValue?.memo ?? '');
+  const [xAccount, setXAccount] = useState(initialValue?.xAccount ?? '');
+  const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialValue?.tags ?? []);
+  const [visited, setVisited] = useState((initialValue?.visitedAt ?? null) !== null);
+  const [error, setError] = useState<string | null>(null);
+
+  const parsedBoothCode = parseBoothCode(boothCode);
+  const isFormValid = parsedBoothCode !== null;
+
+  const resetForm = () => {
+    setBoothCode('');
+    setMemo('');
+    setXAccount('');
+    setSelectedTagIds([]);
+    setVisited(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (parsedBoothCode === null) {
+      setError(
+        'ブースコードは「ホール-スペース-ブース番号」の形式で入力してください（例: 3-05-11）',
+      );
+      return;
+    }
+    const result = onSubmit({
+      hall: parsedBoothCode.hall,
+      space: parsedBoothCode.space,
+      boothNumber: parsedBoothCode.boothNumber,
+      memo,
+      xAccount: xAccount.replace(/^@/, '').trim(),
+      tags: selectedTagIds,
+      visited,
+    });
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    if (mode === 'create') {
+      resetForm();
+    }
+    onSubmitted?.();
+  };
+
+  return (
+    <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 2 }}>
+      <Stack spacing={2}>
+        {error && <Alert severity="error">{error}</Alert>}
+        <TextField
+          label="ブースコード"
+          required
+          value={boothCode}
+          onChange={(e) => setBoothCode(formatBoothCodeInput(e.target.value))}
+          placeholder="例: 3-01-12（30112 と入力）"
+          helperText="ホール(2〜6) + スペース番号2桁 + ブース番号2桁 を入力すると自動で区切ります"
+          slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 7 } }}
+        />
+        <TextField
+          label="メモ"
+          multiline
+          minRows={3}
+          value={memo}
+          onChange={(e) => setMemo(e.target.value)}
+        />
+        <TextField
+          label="Xアカウント"
+          value={xAccount}
+          onChange={(e) => setXAccount(e.target.value)}
+          placeholder="@なしのユーザー名"
+        />
+        <TagSelector selectedTagIds={selectedTagIds} tags={tags} onChange={setSelectedTagIds} />
+        <FormControlLabel
+          control={<Checkbox checked={visited} onChange={(e) => setVisited(e.target.checked)} />}
+          label="訪問済"
+        />
+        <Stack direction="row" spacing={2}>
+          <Button type="submit" variant="contained" disabled={!isFormValid}>
+            {mode === 'create' ? '登録する' : '更新する'}
+          </Button>
+          {onCancel && (
+            <Button type="button" onClick={onCancel}>
+              キャンセル
+            </Button>
+          )}
+        </Stack>
+      </Stack>
+    </Box>
+  );
+}
