@@ -1,16 +1,7 @@
+import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField } from '@mui/material';
 import { useState } from 'react';
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  FormControlLabel,
-  MenuItem,
-  Stack,
-  TextField,
-} from '@mui/material';
 import type { AddBoothInput, Booth, BoothMutationResult, Tag } from '../types/booth';
-import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
+import { buildBoothCodeDisplay, formatBoothCodeInput, parseBoothCode } from '../utils/boothCode';
 import { TagSelector } from './TagSelector';
 
 interface BoothRegisterFormProps {
@@ -30,21 +21,24 @@ export function BoothRegisterForm({
   onSubmitted,
   onCancel,
 }: BoothRegisterFormProps) {
-  const [hall, setHall] = useState<number | ''>(initialValue?.hall ?? '');
-  const [space, setSpace] = useState(initialValue?.space ?? '');
-  const [boothNumber, setBoothNumber] = useState(initialValue?.boothNumber ?? '');
+  const [boothCode, setBoothCode] = useState(
+    buildBoothCodeDisplay(
+      initialValue?.hall ?? '',
+      initialValue?.space ?? '',
+      initialValue?.boothNumber ?? '',
+    ),
+  );
   const [memo, setMemo] = useState(initialValue?.memo ?? '');
   const [xAccount, setXAccount] = useState(initialValue?.xAccount ?? '');
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialValue?.tags ?? []);
   const [visited, setVisited] = useState((initialValue?.visitedAt ?? null) !== null);
   const [error, setError] = useState<string | null>(null);
 
-  const isFormValid = hall !== '' && space.trim() !== '' && boothNumber.trim() !== '';
+  const parsedBoothCode = parseBoothCode(boothCode);
+  const isFormValid = parsedBoothCode !== null;
 
   const resetForm = () => {
-    setHall('');
-    setSpace('');
-    setBoothNumber('');
+    setBoothCode('');
     setMemo('');
     setXAccount('');
     setSelectedTagIds([]);
@@ -54,14 +48,16 @@ export function BoothRegisterForm({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (hall === '' || space.trim() === '' || boothNumber.trim() === '') {
-      setError('ホール・スペース・ブース番号は必須です');
+    if (parsedBoothCode === null) {
+      setError(
+        'ブースコードは「ホール-スペース-ブース番号」の形式で入力してください（例: 3-05-11）',
+      );
       return;
     }
     const result = onSubmit({
-      hall,
-      space: space.trim(),
-      boothNumber: boothNumber.trim(),
+      hall: parsedBoothCode.hall,
+      space: parsedBoothCode.space,
+      boothNumber: parsedBoothCode.boothNumber,
       memo,
       xAccount: xAccount.replace(/^@/, '').trim(),
       tags: selectedTagIds,
@@ -78,35 +74,17 @@ export function BoothRegisterForm({
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit} noValidate>
+    <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 2 }}>
       <Stack spacing={2}>
         {error && <Alert severity="error">{error}</Alert>}
         <TextField
-          select
-          label="ホール"
+          label="ブースコード"
           required
-          value={hall}
-          onChange={(e) => setHall(e.target.value === '' ? '' : Number(e.target.value))}
-        >
-          {HALL_OPTIONS.map((h) => (
-            <MenuItem key={h} value={h}>
-              {getHallLabel(h)}
-            </MenuItem>
-          ))}
-        </TextField>
-        <TextField
-          label="スペース"
-          required
-          value={space}
-          onChange={(e) => setSpace(e.target.value)}
-          placeholder="例: 01"
-        />
-        <TextField
-          label="ブース番号"
-          required
-          value={boothNumber}
-          onChange={(e) => setBoothNumber(e.target.value)}
-          placeholder="例: 01"
+          value={boothCode}
+          onChange={(e) => setBoothCode(formatBoothCodeInput(e.target.value))}
+          placeholder="例: 3-01-12（30112 と入力）"
+          helperText="ホール(2〜6) + スペース番号2桁 + ブース番号2桁 を入力すると自動で区切ります"
+          slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 7 } }}
         />
         <TextField
           label="メモ"

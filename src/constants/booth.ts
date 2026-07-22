@@ -9,5 +9,5 @@ export const BOOTH_MIN = 1;
 export const BOOTH_MAX = 20;
 
 export function getHallLabel(hall: number): string {
-  return `ホール ${hall}`;
+  return `${hall}ホール`;
 }
