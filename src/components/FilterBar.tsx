@@ -1,8 +1,8 @@
 import { MenuItem, Stack, TextField } from '@mui/material';
+import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
+import type { Tag } from '../types/booth';
 import type { BoothFilterCondition } from '../utils/boothFilter';
 import type { BoothSortKey } from '../utils/boothSort';
-import type { Tag } from '../types/booth';
-import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
 
 interface FilterBarProps {
   condition: BoothFilterCondition;
@@ -20,12 +20,12 @@ export function FilterBar({
   tags,
 }: FilterBarProps) {
   return (
-    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 2 }}>
+    <Stack spacing={2}>
       <TextField
         select
         label="ホール"
         size="small"
-        sx={{ minWidth: 140 }}
+        fullWidth
         value={condition.hall}
         onChange={(e) =>
           onConditionChange({
@@ -45,7 +45,7 @@ export function FilterBar({
         select
         label="タグ"
         size="small"
-        sx={{ minWidth: 140 }}
+        fullWidth
         value={condition.tag}
         onChange={(e) => onConditionChange({ ...condition, tag: e.target.value })}
       >
@@ -60,7 +60,7 @@ export function FilterBar({
         select
         label="訪問状態"
         size="small"
-        sx={{ minWidth: 140 }}
+        fullWidth
         value={condition.visited}
         onChange={(e) =>
           onConditionChange({
@@ -75,9 +75,9 @@ export function FilterBar({
       </TextField>
       <TextField
         select
-        label="並び替え"
+        label="ソート"
         size="small"
-        sx={{ minWidth: 160 }}
+        fullWidth
         value={sortKey}
         onChange={(e) => onSortKeyChange(e.target.value as BoothSortKey)}
       >

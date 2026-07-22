@@ -1,5 +1,8 @@
-import { useRef, useState } from 'react';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Alert,
   Button,
   Dialog,
@@ -9,14 +12,17 @@ import {
   DialogTitle,
   Snackbar,
   Stack,
+  Typography,
 } from '@mui/material';
-import type { Booth, Tag } from '../types/booth';
+import React, { useRef, useState } from 'react';
 import {
   downloadBoothsAsJson,
   parseImportedJson,
   readFileAsText,
 } from '../utils/boothExportImport';
+
 import type { MergeResult } from '../hooks/useBooths';
+import type { Booth, Tag } from '../types/booth';
 
 interface ExportImportButtonsProps {
   booths: Booth[];
@@ -74,25 +80,38 @@ export function ExportImportButtons({
     setPendingImport(null);
   };
 
+  const accId = React.useId();
+
   return (
     <>
-      <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
-        <Button variant="outlined" onClick={handleExport}>
-          JSONエクスポート
-        </Button>
-        <Button variant="outlined" onClick={() => fileInputRef.current?.click()}>
-          JSONインポート
-        </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="application/json"
-          hidden
-          onChange={(e) => {
-            void handleFileSelected(e);
-          }}
-        />
-      </Stack>
+      <Accordion>
+        <AccordionSummary
+          expandIcon={<ArrowDownwardIcon />}
+          aria-controls={`${accId}-data-control-content`}
+          id={`${accId}-data-control-header`}
+        >
+          <Typography component="span">データのインポート・エクスポート</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          <Stack spacing={2}>
+            <Button variant="outlined" fullWidth onClick={handleExport}>
+              JSONエクスポート
+            </Button>
+            <Button variant="outlined" fullWidth onClick={() => fileInputRef.current?.click()}>
+              JSONインポート
+            </Button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json"
+              hidden
+              onChange={(e) => {
+                void handleFileSelected(e);
+              }}
+            />
+          </Stack>
+        </AccordionDetails>
+      </Accordion>
 
       <Dialog open={pendingImport !== null} onClose={() => setPendingImport(null)}>
         <DialogTitle>インポート方法を選択</DialogTitle>
