@@ -4,11 +4,7 @@ export function buildExportData(booths: Booth[], tags: Tag[]): BoothExportData {
   return { schemaVersion: 2, exportedAt: new Date().toISOString(), booths, tags };
 }
 
-export function downloadBoothsAsJson(
-  booths: Booth[],
-  tags: Tag[],
-  filename = 'wf-todo-booths.json',
-): void {
+export function downloadBoothsAsJson(booths: Booth[], tags: Tag[], filename = 'wwf.json'): void {
   const data = buildExportData(booths, tags);
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
