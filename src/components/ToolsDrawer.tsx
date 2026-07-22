@@ -38,6 +38,11 @@ export function ToolsDrawer({
 }: ToolsDrawerProps) {
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'flex-end', mt: 1 }}>
+        <Button color="inherit" variant="text" onClick={onClose}>
+          <CloseIcon />
+        </Button>
+      </Stack>
       <Stack
         direction="row"
         sx={{
@@ -45,18 +50,13 @@ export function ToolsDrawer({
         }}
       >
         <Stack spacing={3} sx={{ p: 2, maxWidth: 600, width: '100%' }}>
-          <Stack spacing={1.5}>
-            <Typography variant="subtitle2" color="text.secondary">
-              フィルタ / ソート
-            </Typography>
-            <FilterBar
-              condition={condition}
-              onConditionChange={onConditionChange}
-              sortKey={sortKey}
-              onSortKeyChange={onSortKeyChange}
-              tags={tags}
-            />
-          </Stack>
+          <FilterBar
+            condition={condition}
+            onConditionChange={onConditionChange}
+            sortKey={sortKey}
+            onSortKeyChange={onSortKeyChange}
+            tags={tags}
+          />
           <ExportImportButtons
             booths={booths}
             tags={tags}
@@ -65,17 +65,9 @@ export function ToolsDrawer({
             onReplaceAllTags={onReplaceAllTags}
             onMergeTags={onMergeTags}
           />
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'flex-end' }}>
-            <Button
-              color="inherit"
-              variant="text"
-              startIcon={<CloseIcon />}
-              sx={{ flexGrow: 1, mt: 3 }}
-              onClick={onClose}
-            >
-              閉じる
-            </Button>
-          </Stack>
+          <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+            &copy; AONEKO-SEISAKUSHO.
+          </Typography>
         </Stack>
       </Stack>
     </Drawer>
