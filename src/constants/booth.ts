@@ -1,5 +1,6 @@
 export const STORAGE_KEY = 'wf-todo:booths:v1';
 export const TAG_STORAGE_KEY = 'wf-todo:tags:v1';
+export const TERMS_AGREED_STORAGE_KEY = 'wf-todo:terms-agreed:v1';
 
 export const HALL_OPTIONS = [2, 3, 4, 5, 6] as const;
 

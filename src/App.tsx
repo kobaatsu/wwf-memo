@@ -1,7 +1,9 @@
 import { Container, CssBaseline } from '@mui/material';
 import { BoothList } from './components/BoothList';
+import { TermsAgreementDialog } from './components/TermsAgreementDialog';
 import { useBooths } from './hooks/useBooths';
 import { useTags } from './hooks/useTags';
+import { useTermsAgreement } from './hooks/useTermsAgreement';
 
 function App() {
   const {
@@ -16,10 +18,12 @@ function App() {
   } = useBooths();
   const { tags, addTag, updateTag, deleteTag, replaceAllTags, mergeTags } =
     useTags(removeTagFromAllBooths);
+  const { isAgreed, agree } = useTermsAgreement();
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
       <CssBaseline />
+      <TermsAgreementDialog open={!isAgreed} onAgree={agree} />
       <BoothList
         booths={booths}
         tags={tags}
