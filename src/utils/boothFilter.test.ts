@@ -15,31 +15,26 @@ describe('filterBooths', () => {
   ];
 
   it('条件が全てallの場合は全件返す', () => {
-    expect(filterBooths(booths, { hall: 'all', tag: 'all', visited: 'all' })).toHaveLength(3);
+    expect(filterBooths(booths, { hall: 'all', tag: 'all', hideVisited: false })).toHaveLength(3);
   });
 
   it('hallで絞り込める', () => {
-    const result = filterBooths(booths, { hall: 3, tag: 'all', visited: 'all' });
+    const result = filterBooths(booths, { hall: 3, tag: 'all', hideVisited: false });
     expect(result.map((b) => b.id)).toEqual(['2', '3']);
   });
 
   it('tagで絞り込める', () => {
-    const result = filterBooths(booths, { hall: 'all', tag: 'ロボ', visited: 'all' });
+    const result = filterBooths(booths, { hall: 'all', tag: 'ロボ', hideVisited: false });
     expect(result.map((b) => b.id)).toEqual(['2', '3']);
   });
 
-  it('visitedで絞り込める', () => {
-    const result = filterBooths(booths, { hall: 'all', tag: 'all', visited: 'visited' });
-    expect(result.map((b) => b.id)).toEqual(['1', '3']);
-  });
-
-  it('unvisitedで絞り込める', () => {
-    const result = filterBooths(booths, { hall: 'all', tag: 'all', visited: 'unvisited' });
+  it('hideVisitedで訪問済みを除外できる', () => {
+    const result = filterBooths(booths, { hall: 'all', tag: 'all', hideVisited: true });
     expect(result.map((b) => b.id)).toEqual(['2']);
   });
 
   it('複数条件を組み合わせて絞り込める', () => {
-    const result = filterBooths(booths, { hall: 3, tag: '鎧', visited: 'visited' });
+    const result = filterBooths(booths, { hall: 3, tag: '鎧', hideVisited: false });
     expect(result.map((b) => b.id)).toEqual(['3']);
   });
 });

@@ -55,7 +55,7 @@ export function BoothList({
   const [condition, setCondition] = useState<BoothFilterCondition>({
     hall: 'all',
     tag: 'all',
-    visited: 'all',
+    hideVisited: false,
   });
   const [sortKey, setSortKey] = useState<BoothSortKey>('location');
   const [formTarget, setFormTarget] = useState<FormDialogTarget | null>(null);
@@ -65,7 +65,7 @@ export function BoothList({
   const filtered = useMemo(() => filterBooths(booths, condition), [booths, condition]);
   const sorted = useMemo(() => sortBooths(filtered, sortKey), [filtered, sortKey]);
   const isFilterActive =
-    condition.hall !== 'all' || condition.tag !== 'all' || condition.visited !== 'all';
+    condition.hall !== 'all' || condition.tag !== 'all' || condition.hideVisited;
 
   return (
     <>

@@ -1,4 +1,4 @@
-import { MenuItem, Stack, TextField } from '@mui/material';
+import { Checkbox, FormControlLabel, MenuItem, Stack, TextField } from '@mui/material';
 import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
 import type { Tag } from '../types/booth';
 import type { BoothFilterCondition } from '../utils/boothFilter';
@@ -21,6 +21,15 @@ export function FilterBar({
 }: FilterBarProps) {
   return (
     <Stack spacing={2}>
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={condition.hideVisited}
+            onChange={(e) => onConditionChange({ ...condition, hideVisited: e.target.checked })}
+          />
+        }
+        label="「訪問済」を非表示"
+      />
       <TextField
         select
         label="ホール"
@@ -55,23 +64,6 @@ export function FilterBar({
             {tag.name}
           </MenuItem>
         ))}
-      </TextField>
-      <TextField
-        select
-        label="訪問状態"
-        size="small"
-        fullWidth
-        value={condition.visited}
-        onChange={(e) =>
-          onConditionChange({
-            ...condition,
-            visited: e.target.value as BoothFilterCondition['visited'],
-          })
-        }
-      >
-        <MenuItem value="all">すべて</MenuItem>
-        <MenuItem value="visited">訪問済</MenuItem>
-        <MenuItem value="unvisited">未訪問</MenuItem>
       </TextField>
       <TextField
         select
