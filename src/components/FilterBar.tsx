@@ -1,4 +1,12 @@
-import { Checkbox, FormControlLabel, MenuItem, Stack, TextField } from '@mui/material';
+import {
+  Button,
+  Checkbox,
+  Divider,
+  FormControlLabel,
+  MenuItem,
+  Stack,
+  TextField,
+} from '@mui/material';
 import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
 import type { Tag } from '../types/booth';
 import type { BoothFilterCondition } from '../utils/boothFilter';
@@ -21,6 +29,18 @@ export function FilterBar({
 }: FilterBarProps) {
   return (
     <Stack spacing={2}>
+      <TextField
+        select
+        label="ソート"
+        size="small"
+        fullWidth
+        value={sortKey}
+        onChange={(e) => onSortKeyChange(e.target.value as BoothSortKey)}
+      >
+        <MenuItem value="location">ホール・スペース・ブース番号順</MenuItem>
+        <MenuItem value="visited">未訪問を優先</MenuItem>
+      </TextField>
+      <Divider />
       <FormControlLabel
         control={
           <Checkbox
@@ -65,17 +85,20 @@ export function FilterBar({
           </MenuItem>
         ))}
       </TextField>
-      <TextField
-        select
-        label="ソート"
-        size="small"
-        fullWidth
-        value={sortKey}
-        onChange={(e) => onSortKeyChange(e.target.value as BoothSortKey)}
+      <Button
+        color="inherit"
+        disabled={condition.hall === 'all' && condition.tag === 'all' && !condition.hideVisited}
+        variant="outlined"
+        onClick={() =>
+          onConditionChange({
+            hall: 'all',
+            tag: 'all',
+            hideVisited: false,
+          })
+        }
       >
-        <MenuItem value="location">ホール・スペース・ブース番号順</MenuItem>
-        <MenuItem value="visited">未訪問を優先</MenuItem>
-      </TextField>
+        すべての表示フィルタを解除
+      </Button>
     </Stack>
   );
 }

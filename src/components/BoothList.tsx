@@ -1,7 +1,8 @@
 import AddIcon from '@mui/icons-material/Add';
+import CheckIcon from '@mui/icons-material/Check';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 import TuneIcon from '@mui/icons-material/Tune';
-import { Badge, Button, Grid, Stack, Typography } from '@mui/material';
+import { Button, Grid, Stack, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 import type { MergeResult } from '../hooks/useBooths';
 import type {
@@ -128,18 +129,16 @@ export function BoothList({
           zIndex: (theme) => theme.zIndex.appBar,
         }}
       >
-        <Badge color="primary" variant="dot" invisible={!isFilterActive} sx={{ width: '100%' }}>
-          <Button
-            color="info"
-            fullWidth
-            variant="contained"
-            startIcon={<TuneIcon />}
-            sx={{ borderRadius: 0 }}
-            onClick={() => setToolsOpen(true)}
-          >
-            フィルタ・データ管理
-          </Button>
-        </Badge>
+        <Button
+          color={!isFilterActive ? `info` : `warning`}
+          fullWidth
+          variant="contained"
+          startIcon={!isFilterActive ? <TuneIcon /> : <CheckIcon />}
+          sx={{ borderRadius: 0 }}
+          onClick={() => setToolsOpen(true)}
+        >
+          フィルタ・データ管理
+        </Button>
       </Stack>
       <BoothFormDialog
         target={formTarget}
