@@ -1,20 +1,20 @@
-import { useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
+import CloseIcon from '@mui/icons-material/Close';
 import {
   Box,
   Chip,
   Dialog,
-  DialogActions,
   DialogContent,
   DialogTitle,
-  Button,
   Divider,
   IconButton,
   Stack,
   Typography,
 } from '@mui/material';
-import type { AddTagInput, Tag, TagMutationResult } from '../types/booth';
+import { useState } from 'react';
 import { TagQuickAddForm } from './TagQuickAddForm';
+
+import type { AddTagInput, Tag, TagMutationResult } from '../types/booth';
 
 interface TagSelectorProps {
   selectedTagIds: string[];
@@ -58,6 +58,18 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
 
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="xs" fullWidth>
         <DialogTitle>タグを選択</DialogTitle>
+        <IconButton
+          aria-label="close"
+          onClick={() => setDialogOpen(false)}
+          sx={(theme) => ({
+            position: 'absolute',
+            right: 8,
+            top: 8,
+            color: theme.palette.grey[500],
+          })}
+        >
+          <CloseIcon />
+        </IconButton>
         <DialogContent>
           <Stack spacing={2}>
             {tags.length === 0 ? (
@@ -92,9 +104,6 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
             )}
           </Stack>
         </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setDialogOpen(false)}>閉じる</Button>
-        </DialogActions>
       </Dialog>
     </Box>
   );

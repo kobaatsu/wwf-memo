@@ -1,3 +1,4 @@
+import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import {
@@ -19,9 +20,10 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 import { DEFAULT_TAG_COLOR } from '../constants/tagColors';
-import type { AddTagInput, Tag, TagMutationResult } from '../types/booth';
 import { ColorPresetPicker } from './ColorPresetPicker';
 import { TagQuickAddForm } from './TagQuickAddForm';
+
+import type { AddTagInput, Tag, TagMutationResult } from '../types/booth';
 
 interface TagManagerDialogProps {
   open: boolean;
@@ -83,6 +85,18 @@ export function TagManagerDialog({
     <>
       <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
         <DialogTitle>タグを編集</DialogTitle>
+        <IconButton
+          aria-label="close"
+          onClick={handleClose}
+          sx={(theme) => ({
+            position: 'absolute',
+            right: 8,
+            top: 8,
+            color: theme.palette.grey[500],
+          })}
+        >
+          <CloseIcon />
+        </IconButton>
         <DialogContent>
           <Stack spacing={2} sx={{ mt: 1 }}>
             <TagQuickAddForm onAdd={onAdd} />
@@ -147,9 +161,6 @@ export function TagManagerDialog({
             )}
           </Stack>
         </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>閉じる</Button>
-        </DialogActions>
       </Dialog>
 
       <Dialog open={deleteTarget !== null} onClose={() => setDeleteTarget(null)}>
