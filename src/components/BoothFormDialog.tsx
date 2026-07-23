@@ -32,7 +32,9 @@ export function BoothFormDialog({
 
   return (
     <Dialog open={target !== null} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>{target.mode === 'create' ? 'ブースを登録' : 'ブースを編集'}</DialogTitle>
+      <DialogTitle>
+        {target.mode === 'create' ? 'ディーラー情報を登録' : 'ディーラー情報を編集'}
+      </DialogTitle>
       <DialogContent>
         {target.mode === 'create' ? (
           <BoothRegisterForm

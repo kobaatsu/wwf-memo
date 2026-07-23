@@ -1,7 +1,8 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { useBooths } from './useBooths';
 import { createTestBooth } from '../utils/testHelpers';
+import { useBooths } from './useBooths';
+
 import type { AddBoothInput } from '../types/booth';
 
 function createInput(overrides: Partial<AddBoothInput> = {}): AddBoothInput {
@@ -27,7 +28,7 @@ describe('useBooths', () => {
     expect(result.current.booths).toEqual([]);
   });
 
-  it('addBoothでブースを追加できる', () => {
+  it('addBoothでディーラー情報を追加できる', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       const res = result.current.addBooth(createInput());
@@ -37,7 +38,7 @@ describe('useBooths', () => {
     expect(result.current.booths[0]).toMatchObject({ hall: 3, space: '01', boothNumber: '01' });
   });
 
-  it('重複するブースの追加はエラーになる', () => {
+  it('重複するディーラー情報の追加はエラーになる', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput());
@@ -46,13 +47,13 @@ describe('useBooths', () => {
       const res = result.current.addBooth(createInput());
       expect(res).toEqual({
         ok: false,
-        error: 'このホール・スペース・ブースの組み合わせは既に登録されています',
+        error: 'このホール・島番号・卓番号の組み合わせは既に登録されています',
       });
     });
     expect(result.current.booths).toHaveLength(1);
   });
 
-  it('updateBoothで内容を更新できる', () => {
+  it('updateBoothでディーラー情報の内容を更新できる', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput());
@@ -77,7 +78,7 @@ describe('useBooths', () => {
     });
   });
 
-  it('updateBoothで他のブースと重複する場合はエラーになる', () => {
+  it('updateBoothで他のディーラー情報と重複する場合はエラーになる', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput({ boothNumber: '01' }));
@@ -93,7 +94,7 @@ describe('useBooths', () => {
     expect(result.current.booths[1].boothNumber).toBe('02');
   });
 
-  it('deleteBoothでブースを削除できる', () => {
+  it('deleteBoothでディーラー情報を削除できる', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput());
@@ -134,7 +135,7 @@ describe('useBooths', () => {
     expect(result.current.booths).toEqual(replacement);
   });
 
-  it('removeTagFromAllBoothsで該当タグIDを全ブースから取り除く', () => {
+  it('removeTagFromAllBoothsで該当タグIDを全ディーラー情報から取り除く', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput({ tags: ['tag-a', 'tag-b'] }));
@@ -149,7 +150,7 @@ describe('useBooths', () => {
     expect(result.current.booths[1].tags).toEqual([]);
   });
 
-  it('mergeBoothsで重複しないブースのみ追加し、件数を返す', () => {
+  it('mergeBoothsで重複しないディーラー情報のみ追加し、件数を返す', () => {
     const { result } = renderHook(() => useBooths());
     act(() => {
       result.current.addBooth(createInput({ hall: 3, space: '01', boothNumber: '01' }));

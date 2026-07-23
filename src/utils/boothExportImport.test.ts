@@ -45,10 +45,10 @@ describe('parseImportedJson', () => {
     expect(result.ok).toBe(false);
   });
 
-  it('ブース要素の必須フィールドが不足している場合はエラーを返す', () => {
+  it('ディーラー情報に要素の必須フィールドが不足している場合はエラーを返す', () => {
     const json = JSON.stringify({ booths: [{ id: '1', hall: 3 }] });
     const result = parseImportedJson(json);
-    expect(result).toEqual({ ok: false, error: 'ブースデータの一部が不正です' });
+    expect(result).toEqual({ ok: false, error: 'ディーラー情報の一部が不正です' });
   });
 
   it('タグ要素の必須フィールドが不足している場合はエラーを返す', () => {

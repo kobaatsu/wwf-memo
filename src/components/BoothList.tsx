@@ -97,11 +97,11 @@ export function BoothList({
             sx={{ flexGrow: 1 }}
             onClick={() => setFormTarget({ mode: 'create' })}
           >
-            ブースを登録
+            ディーラー情報を登録
           </Button>
         </Stack>
         {sorted.length === 0 ? (
-          <Typography color="text.secondary">該当するブースがありません</Typography>
+          <Typography color="text.secondary">表示するディーラー情報がありません</Typography>
         ) : (
           <Grid container spacing={2}>
             {sorted.map((booth) => (

@@ -58,9 +58,7 @@ export function BoothRegisterForm({
     e.preventDefault();
     setError(null);
     if (parsedBoothCode === null) {
-      setError(
-        'ブースコードは「ホール-スペース-ブース番号」の形式で入力してください（例: 3-05-11）',
-      );
+      setError('「ホール-島番号-卓番号」の形式で入力してください（例: 3-05-11）');
       return;
     }
     const result = onSubmit({
@@ -87,12 +85,12 @@ export function BoothRegisterForm({
       <Stack spacing={2}>
         {error && <Alert severity="error">{error}</Alert>}
         <TextField
-          label="ブースコード"
+          label="ブース番号"
           required
           value={boothCode}
           onChange={(e) => setBoothCode(formatBoothCodeInput(e.target.value))}
           placeholder="例: 3-01-12（30112 と入力）"
-          helperText="ホール(2〜6) + スペース番号2桁 + ブース番号2桁 を入力すると自動で区切ります"
+          helperText="ホール(2〜6) + 島番号2桁 + 卓番号2桁 を入力すると自動で区切ります"
           slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 7 } }}
         />
         <TextField
@@ -118,15 +116,15 @@ export function BoothRegisterForm({
           control={<Checkbox checked={visited} onChange={(e) => setVisited(e.target.checked)} />}
           label="訪問済"
         />
-        <Stack direction="row" spacing={2}>
-          <Button type="submit" variant="contained" disabled={!isFormValid}>
-            {mode === 'create' ? '登録する' : '更新する'}
-          </Button>
+        <Stack direction="row" sx={{ justifyContent: 'space-between', gap: 1 }}>
           {onCancel && (
             <Button type="button" onClick={onCancel}>
               キャンセル
             </Button>
           )}
+          <Button type="submit" variant="contained" disabled={!isFormValid}>
+            {mode === 'create' ? '登録する' : '更新する'}
+          </Button>
         </Stack>
       </Stack>
     </Box>
