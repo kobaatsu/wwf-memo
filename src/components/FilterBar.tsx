@@ -37,7 +37,7 @@ export function FilterBar({
         value={sortKey}
         onChange={(e) => onSortKeyChange(e.target.value as BoothSortKey)}
       >
-        <MenuItem value="location">ホール・スペース・ブース番号順</MenuItem>
+        <MenuItem value="location">ホール・島番号・卓番号順</MenuItem>
         <MenuItem value="visited">未訪問を優先</MenuItem>
       </TextField>
       <Divider />

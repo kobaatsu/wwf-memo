@@ -156,7 +156,7 @@ export function TagManagerDialog({
         <DialogTitle>タグを削除しますか？</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            「{deleteTarget?.name}」を削除します。このタグが設定されているブースからも削除されます。
+            {`タグ「${deleteTarget?.name}」を削除します。このタグが設定されているディーラー情報からも削除されます。`}
           </DialogContentText>
         </DialogContent>
         <DialogActions>

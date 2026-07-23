@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildBoothCodeDisplay, formatBoothCodeInput, parseBoothCode } from './boothCode';
 
 describe('formatBoothCodeInput', () => {
-  it('5桁の数字をホール-スペース-ブース番号の形式に整形する', () => {
+  it('5桁の数字をホール-島番号-卓番号の形式に整形する', () => {
     expect(formatBoothCodeInput('30511')).toBe('3-05-11');
   });
 
@@ -31,7 +31,7 @@ describe('formatBoothCodeInput', () => {
 });
 
 describe('parseBoothCode', () => {
-  it('整形済み文字列をホール・スペース・ブース番号に分解する', () => {
+  it('整形済み文字列をホール・島番号・卓番号に分解する', () => {
     expect(parseBoothCode('3-05-11')).toEqual({ hall: 3, space: '05', boothNumber: '11' });
   });
 

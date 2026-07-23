@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { AddBoothInput, Booth, BoothMutationResult } from '../types/booth';
 import { isDuplicateBooth, loadBooths, saveBooths } from '../utils/boothStorage';
 
-const DUPLICATE_ERROR = 'このホール・スペース・ブースの組み合わせは既に登録されています';
+const DUPLICATE_ERROR = 'このホール・島番号・卓番号の組み合わせは既に登録されています';
 
 export interface MergeResult {
   addedCount: number;

@@ -89,7 +89,7 @@ export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: Bo
         </IconButton>
       </CardActions>
       <Dialog open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
-        <DialogTitle>ブースを削除しますか？</DialogTitle>
+        <DialogTitle>ディーラー情報を削除しますか？</DialogTitle>
         <DialogContent>
           <DialogContentText>
             {booth.hall}-{booth.space}-{booth.boothNumber} を削除します。この操作は取り消せません。

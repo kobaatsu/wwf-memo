@@ -15,7 +15,7 @@ function toHalfWidthDigits(value: string): string {
 }
 
 /**
- * 入力途中の値を「ホール-スペース-ブース番号」の表示形式に整形する。
+ * 入力途中の値を「ホール-島番号-卓番号」の表示形式に整形する。
  * 数字以外は除去し、全角数字は半角に変換したうえで 1-2-2 桁で区切る。
  */
 export function formatBoothCodeInput(rawValue: string): string {
@@ -30,7 +30,7 @@ export function formatBoothCodeInput(rawValue: string): string {
 }
 
 /**
- * 整形済みのブースコード文字列（例: "3-05-11"）をホール・スペース・ブース番号に分解する。
+ * 整形済みのブース番号文字列（例: "3-05-11"）をホール・島番号・卓番号に分解する。
  * 桁数不足やホール範囲外の場合は null を返す。
  */
 export function parseBoothCode(formattedValue: string): ParsedBoothCode | null {

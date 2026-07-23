@@ -117,8 +117,7 @@ export function ExportImportButtons({
         <DialogTitle>インポート方法を選択</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {pendingImport?.booths.length}
-            件のブースデータが見つかりました。既存データを全て置き換えるか、既存データに追加するか選択してください。
+            {`${pendingImport?.booths.length}件のディーラー情報が見つかりました。既存データを全て置き換えるか、既存データに追加するか選択してください。`}
           </DialogContentText>
         </DialogContent>
         <DialogActions>

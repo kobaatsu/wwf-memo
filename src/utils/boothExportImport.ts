@@ -59,7 +59,7 @@ export function parseImportedJson(text: string): ParseImportedJsonResult {
   }
 
   if (!booths.every(isValidBooth)) {
-    return { ok: false, error: 'ブースデータの一部が不正です' };
+    return { ok: false, error: 'ディーラー情報の一部が不正です' };
   }
 
   const tagsRaw: unknown = (parsed as Record<string, unknown>).tags;
