@@ -72,9 +72,15 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
         </IconButton>
         <DialogContent>
           <Stack spacing={2}>
+            {onAddTag && (
+              <>
+                <TagQuickAddForm onAdd={onAddTag} />
+                <Divider />
+              </>
+            )}
             {tags.length === 0 ? (
               <Typography color="text.secondary" variant="body2">
-                タグがありません。下のフォームから作成してください。
+                現在タグがありません。
               </Typography>
             ) : (
               <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
@@ -95,12 +101,6 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
                   );
                 })}
               </Stack>
-            )}
-            {onAddTag && (
-              <>
-                <Divider />
-                <TagQuickAddForm onAdd={onAddTag} />
-              </>
             )}
           </Stack>
         </DialogContent>

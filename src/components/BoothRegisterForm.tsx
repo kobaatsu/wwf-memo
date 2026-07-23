@@ -116,15 +116,15 @@ export function BoothRegisterForm({
           control={<Checkbox checked={visited} onChange={(e) => setVisited(e.target.checked)} />}
           label="訪問済"
         />
-        <Stack direction="row" spacing={2}>
-          <Button type="submit" variant="contained" disabled={!isFormValid}>
-            {mode === 'create' ? '登録する' : '更新する'}
-          </Button>
+        <Stack direction="row" sx={{ justifyContent: 'space-between', gap: 1 }}>
           {onCancel && (
             <Button type="button" onClick={onCancel}>
               キャンセル
             </Button>
           )}
+          <Button type="submit" variant="contained" disabled={!isFormValid}>
+            {mode === 'create' ? '登録する' : '更新する'}
+          </Button>
         </Stack>
       </Stack>
     </Box>

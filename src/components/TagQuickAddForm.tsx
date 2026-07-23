@@ -43,7 +43,7 @@ export function TagQuickAddForm({ title = '新規追加', onAdd, onAdded }: TagQ
         onChange={(e) => setName(e.target.value)}
       />
       <ColorPresetPicker value={color} onChange={setColor} />
-      <Box>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Button variant="contained" onClick={handleAdd}>
           タグを新規追加
         </Button>

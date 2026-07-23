@@ -95,10 +95,11 @@ export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: Bo
             {booth.hall}-{booth.space}-{booth.boothNumber} を削除します。この操作は取り消せません。
           </DialogContentText>
         </DialogContent>
-        <DialogActions>
+        <DialogActions sx={{ justifyContent: 'space-between', gap: 1 }}>
           <Button onClick={() => setDeleteDialogOpen(false)}>キャンセル</Button>
           <Button
             color="error"
+            variant="contained"
             onClick={() => {
               onDelete(booth.id);
               setDeleteDialogOpen(false);
