@@ -19,6 +19,7 @@ import type {
   TagMutationResult,
 } from '../types/booth';
 import { buildBoothCodeDisplay, formatBoothCodeInput, parseBoothCode } from '../utils/boothCode';
+import { parseXAccount } from '../utils/xAccount';
 import { TagSelector } from './TagSelector';
 
 interface BoothRegisterFormProps {
@@ -76,7 +77,7 @@ export function BoothRegisterForm({
       space: parsedBoothCode.space,
       boothNumber: parsedBoothCode.boothNumber,
       memo,
-      xAccount: xAccount.replace(/^@/, '').trim(),
+      xAccount: parseXAccount(xAccount),
       tags: selectedTagIds,
       visited,
     });
@@ -114,7 +115,7 @@ export function BoothRegisterForm({
           label="Xアカウント"
           value={xAccount}
           onChange={(e) => setXAccount(e.target.value)}
-          placeholder="@なしのユーザー名"
+          placeholder="ユーザー名またはプロフィールURL"
           slotProps={{
             input: {
               startAdornment: (
