@@ -3,12 +3,16 @@ import {
   Checkbox,
   Divider,
   FormControlLabel,
+  FormLabel,
+  Grid,
   MenuItem,
+  Radio,
+  RadioGroup,
   Stack,
   TextField,
 } from '@mui/material';
 import { HALL_OPTIONS, getHallLabel } from '../constants/booth';
-import type { Tag } from '../types/booth';
+import type { Booth, Tag } from '../types/booth';
 import type { BoothFilterCondition } from '../utils/boothFilter';
 import type { BoothSortKey } from '../utils/boothSort';
 
@@ -18,6 +22,7 @@ interface FilterBarProps {
   sortKey: BoothSortKey;
   onSortKeyChange: (key: BoothSortKey) => void;
   tags: Tag[];
+  booths: Booth[];
 }
 
 export function FilterBar({
@@ -26,7 +31,9 @@ export function FilterBar({
   sortKey,
   onSortKeyChange,
   tags,
+  booths,
 }: FilterBarProps) {
+  const registeredHalls = new Set(booths.map((b) => b.hall));
   return (
     <Stack spacing={2}>
       <TextField
@@ -50,26 +57,35 @@ export function FilterBar({
         }
         label="「訪問済」を非表示"
       />
-      <TextField
-        select
-        label="ホール"
-        size="small"
-        fullWidth
-        value={condition.hall}
-        onChange={(e) =>
-          onConditionChange({
-            ...condition,
-            hall: e.target.value === 'all' ? 'all' : Number(e.target.value),
-          })
-        }
-      >
-        <MenuItem value="all">すべて</MenuItem>
-        {HALL_OPTIONS.map((h) => (
-          <MenuItem key={h} value={h}>
-            {getHallLabel(h)}
-          </MenuItem>
-        ))}
-      </TextField>
+      <Stack>
+        <FormLabel sx={{ typography: 'caption' }}>ホール</FormLabel>
+        <RadioGroup
+          row
+          value={String(condition.hall)}
+          onChange={(e) =>
+            onConditionChange({
+              ...condition,
+              hall: e.target.value === 'all' ? 'all' : Number(e.target.value),
+            })
+          }
+        >
+          <Grid container spacing={1}>
+            <Grid size={12}>
+              <FormControlLabel value="all" control={<Radio />} label="すべて" />
+            </Grid>
+            {HALL_OPTIONS.map((h) => (
+              <Grid size={4} key={h}>
+                <FormControlLabel
+                  value={String(h)}
+                  control={<Radio />}
+                  disabled={!registeredHalls.has(h)}
+                  label={getHallLabel(h)}
+                />
+              </Grid>
+            ))}
+          </Grid>
+        </RadioGroup>
+      </Stack>
       <TextField
         select
         label="タグ"

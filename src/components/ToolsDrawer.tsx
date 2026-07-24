@@ -38,31 +38,35 @@ export function ToolsDrawer({
 }: ToolsDrawerProps) {
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose}>
-      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'flex-end', mt: 1 }}>
-        <Button color="inherit" variant="text" onClick={onClose}>
-          <CloseIcon />
-        </Button>
-      </Stack>
-      <Stack spacing={3} sx={{ p: 2, maxWidth: 600, width: '100%' }}>
-        <FilterBar
-          condition={condition}
-          onConditionChange={onConditionChange}
-          sortKey={sortKey}
-          onSortKeyChange={onSortKeyChange}
-          tags={tags}
-        />
-        <Divider />
-        <ExportImportButtons
-          booths={booths}
-          tags={tags}
-          onReplaceAll={onReplaceAll}
-          onMerge={onMerge}
-          onReplaceAllTags={onReplaceAllTags}
-          onMergeTags={onMergeTags}
-        />
-        <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
-          &copy; AONEKO-SEISAKUSHO.
-        </Typography>
+      <Stack
+        direction="column"
+        sx={{ justifyContent: 'center', alignItems: 'center', width: '100%' }}
+      >
+        <Stack spacing={3} sx={{ p: 2, maxWidth: 600, width: '100%' }}>
+          <Button color="inherit" variant="text" onClick={onClose} sx={{ alignSelf: 'flex-end' }}>
+            <CloseIcon />
+          </Button>
+          <FilterBar
+            condition={condition}
+            onConditionChange={onConditionChange}
+            sortKey={sortKey}
+            onSortKeyChange={onSortKeyChange}
+            tags={tags}
+            booths={booths}
+          />
+          <Divider />
+          <ExportImportButtons
+            booths={booths}
+            tags={tags}
+            onReplaceAll={onReplaceAll}
+            onMerge={onMerge}
+            onReplaceAllTags={onReplaceAllTags}
+            onMergeTags={onMergeTags}
+          />
+          <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+            &copy; AONEKO-SEISAKUSHO.
+          </Typography>
+        </Stack>
       </Stack>
     </Drawer>
   );
