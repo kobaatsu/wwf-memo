@@ -2,6 +2,7 @@ import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
 import {
   Box,
+  Button,
   Chip,
   Dialog,
   DialogContent,
@@ -38,7 +39,7 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
 
   return (
     <Box>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
+      <Typography variant="subtitle1" component="div" color="text.secondary" sx={{ mb: 0.5 }}>
         タグ
       </Typography>
       <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
@@ -51,13 +52,20 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
             sx={{ backgroundColor: tag.color, color: '#fff' }}
           />
         ))}
-        <IconButton aria-label="タグを選択" size="small" onClick={() => setDialogOpen(true)}>
-          <AddIcon fontSize="small" />
-        </IconButton>
+        <Button
+          component="label"
+          role={undefined}
+          variant="contained"
+          tabIndex={-1}
+          startIcon={<AddIcon fontSize="small" />}
+          onClick={() => setDialogOpen(true)}
+        >
+          タグを追加
+        </Button>
       </Stack>
 
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle>タグを選択</DialogTitle>
+        <DialogTitle>タグの追加・選択</DialogTitle>
         <IconButton
           aria-label="close"
           onClick={() => setDialogOpen(false)}
@@ -83,24 +91,28 @@ export function TagSelector({ selectedTagIds, tags, onChange, onAddTag }: TagSel
                 現在タグがありません。
               </Typography>
             ) : (
-              <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
-                {tags.map((tag) => {
-                  const selected = selectedTagIds.includes(tag.id);
-                  return (
-                    <Chip
-                      key={tag.id}
-                      label={tag.name}
-                      onClick={() => toggleTag(tag.id)}
-                      sx={{
-                        backgroundColor: selected ? tag.color : undefined,
-                        color: selected ? '#fff' : undefined,
-                        borderColor: tag.color,
-                      }}
-                      variant={selected ? 'filled' : 'outlined'}
-                    />
-                  );
-                })}
-              </Stack>
+              <>
+                <Typography variant="subtitle2">タグの選択</Typography>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
+                  {tags.map((tag) => {
+                    const selected = selectedTagIds.includes(tag.id);
+                    return (
+                      <Chip
+                        className="tag-chip-selector"
+                        key={tag.id}
+                        label={tag.name}
+                        onClick={() => toggleTag(tag.id)}
+                        sx={{
+                          backgroundColor: selected ? tag.color : undefined,
+                          color: selected ? '#fff' : undefined,
+                          borderColor: tag.color,
+                        }}
+                        variant={selected ? 'filled' : 'outlined'}
+                      />
+                    );
+                  })}
+                </Stack>
+              </>
             )}
           </Stack>
         </DialogContent>

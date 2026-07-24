@@ -20,6 +20,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
+import { ReactSVG } from 'react-svg';
 import type { Booth, Tag } from '../types/booth';
 
 interface BoothCardProps {
@@ -38,19 +39,21 @@ export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: Bo
   return (
     <Card variant="outlined">
       <CardContent>
-        <Typography variant="h6">
-          {booth.hall}-{booth.space}-{booth.boothNumber}
-        </Typography>
-        {booth.xAccount && (
-          <Link
-            href={`https://x.com/${booth.xAccount}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            underline="hover"
-          >
-            @{booth.xAccount}
-          </Link>
-        )}
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+          <Typography variant="h5" component="div">
+            {booth.hall}-{booth.space}-{booth.boothNumber}
+          </Typography>
+          {booth.xAccount && (
+            <Link
+              href={`https://x.com/${booth.xAccount}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              underline="hover"
+            >
+              <ReactSVG className="x-logo" src="/x-logo.svg" title={`@${booth.xAccount}`} />
+            </Link>
+          )}
+        </Stack>
         {booth.memo && (
           <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap', mt: 1 }}>
             {booth.memo}
