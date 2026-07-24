@@ -1,5 +1,15 @@
-import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  InputAdornment,
+  Stack,
+  TextField,
+} from '@mui/material';
 import { useState } from 'react';
+import { ReactSVG } from 'react-svg';
 import type {
   AddBoothInput,
   AddTagInput,
@@ -105,6 +115,15 @@ export function BoothRegisterForm({
           value={xAccount}
           onChange={(e) => setXAccount(e.target.value)}
           placeholder="@なしのユーザー名"
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <ReactSVG className="x-logo--input" src="/x-logo.svg" />
+                </InputAdornment>
+              ),
+            },
+          }}
         />
         <TagSelector
           selectedTagIds={selectedTagIds}
