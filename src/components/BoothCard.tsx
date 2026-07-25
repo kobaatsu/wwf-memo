@@ -60,13 +60,13 @@ export function BoothCard({ booth, tags, onToggleVisited, onEdit, onDelete }: Bo
           </Typography>
         )}
         {boothTags.length > 0 && (
-          <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap' }}>
+          <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap', gap: 1 }}>
             {boothTags.map((tag) => (
               <Chip
                 key={tag.id}
                 label={tag.name}
                 size="small"
-                sx={{ backgroundColor: tag.color, color: '#fff' }}
+                sx={{ backgroundColor: tag.color, color: '#fff', m: '0 !important' }}
               />
             ))}
           </Stack>
